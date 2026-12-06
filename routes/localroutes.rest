@@ -1,0 +1,28 @@
+GET http://localhost:6000/students
+
+###
+
+GET http://localhost:6000/students/6b14dced27cecde62f41b557
+
+###
+
+POST http://localhost:6000/students
+Content-Type: application/json
+
+{
+  "name": "Jim Beech",
+  "class": "DNA"
+}
+
+###
+DELETE http://localhost:6000/students/6b14dced27cecde62f41b557
+
+###
+
+PATCH http://localhost:6000/students/6b13b0ebc14da72838149c07
+Content-Type: application/json
+
+{
+  "name": "Freddie Mercury",
+  "class": "QUEEN"
+}
