@@ -69,7 +69,10 @@ router.patch("/:id", getStudent, async (req, res) => {
 // DELETE
 router.delete("/:id", getStudent, async (req, res) => {
   try {
-    await res.student.remove();
+    const deletedStudent = await Student.findByIdAndDelete(req.params.id);
+    if (!deletedStudent) {
+      return res.status(404).json({ message: "Student not found" });
+    }
     res.json({ message: "Student Deleted Succesfully" });
   } catch (error) {
     res.status(500).json({ message: error.message });
